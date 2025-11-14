@@ -1,11 +1,10 @@
 import { StyleSheet } from "react-native";
-import { COLORS, SIZES } from "../../common";
-
+import { COLORS, SIZES } from "../../common"
+import { IOS } from "../../common/SD";
 
 const styles = StyleSheet.create({
     container:{
         alignItems: "center",
-        paddingTop: SIZES.small,
         paddingLeft: SIZES.small/2,
         backgroundColor: COLORS.white
     },

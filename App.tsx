@@ -1,5 +1,5 @@
 import { StatusBar } from 'expo-status-bar';
-import { Navigators } from './src/navigates';
+import { MainNavigators, Navigators } from './src/navigates';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Text } from 'react-native';
 import { useFonts } from 'expo-font';
@@ -23,7 +23,7 @@ export default function App() {
 
   return (
     <SafeAreaView style={{flex:1}}>
-      <Navigators/>
+      <MainNavigators/>
       <StatusBar style="dark" />
     </SafeAreaView>
   );
