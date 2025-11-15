@@ -1,8 +1,10 @@
 import { StatusBar } from 'expo-status-bar';
-import { MainNavigators, Navigators } from './src/navigates';
+import { MainNavigators } from './src/navigates';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Text } from 'react-native';
 import { useFonts } from 'expo-font';
+import { Provider } from 'react-redux';
+import store from './src/redux/store';
 
 export default function App() {
   const [fontsLoaded, fontError] = useFonts({
@@ -23,8 +25,10 @@ export default function App() {
 
   return (
     <SafeAreaView style={{flex:1}}>
-      <MainNavigators/>
+      <Provider store={store}>
+      <MainNavigators />
       <StatusBar style="dark" />
+    </Provider>
     </SafeAreaView>
   );
 }
