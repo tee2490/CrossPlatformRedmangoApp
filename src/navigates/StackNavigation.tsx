@@ -7,6 +7,7 @@ import {
   ShoppingCartScreen,
 } from "../screen";
 import { RootStackParamList } from "./typeRootStack";
+import { ProfileScreen } from "../screen";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -29,6 +30,12 @@ export default function StackNavigation() {
         <Stack.Screen
           name="ShoppingCartScreen"
           component={ShoppingCartScreen}
+          options={{ headerShown: false }}
+        />
+
+        <Stack.Screen
+          name="ProfileScreen"
+          component={ProfileScreen}
           options={{ headerShown: false }}
         />
       </Stack.Navigator>
