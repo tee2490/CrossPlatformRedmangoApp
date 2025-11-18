@@ -1,18 +1,35 @@
-import React from "react";
+import React, { useState } from "react";
 import { View, Text, Button } from "react-native";
 import { Formik } from "formik";
 import { ScrollView } from "react-native-gesture-handler";
 import styles from "./CartPickUpDetails.style";
 import { FormInput } from "../../ui";
-import { COLORS, PickupDetailsSchema } from "../../common";
+import { COLORS, MiniLoader, PickupDetailsSchema } from "../../common";
 import { cartPickUpDto } from "../../interfaces/dto";
+import { useSelector } from "react-redux";
+import { RootState } from "../../redux/store";
+import { cartItemModel } from "../../interfaces";
 
 export default function CartPickUpDetails() {
-  const initialData : cartPickUpDto = {
+  const [loading, setLoading] = useState(false);
+  const initialData: cartPickUpDto = {
     name: "Test name",
     email: "Test@email.com",
     phoneNumber: "1234567",
   };
+
+  const shoppingCartFromStore: cartItemModel[] = useSelector(
+    (state: RootState) => state.shoppingCartStore.cartItems ?? []
+  );
+
+  let grandTotal = 0;
+  let totalItems = 0;
+  
+  shoppingCartFromStore?.map((cartItem: cartItemModel) => {
+    totalItems += cartItem.quantity ?? 0;
+    grandTotal += (cartItem.menuItem?.price ?? 0) * (cartItem.quantity ?? 0);
+    return null;
+  });
 
   return (
     <Formik
@@ -64,16 +81,20 @@ export default function CartPickUpDetails() {
             ) : null}
 
             <View style={styles.summary}>
-              <Text>Grand Total: $99.99</Text>
-              <Text>No of items: 10</Text>
+              <Text>Grand Total: ${grandTotal.toFixed(2)}</Text>
+              <Text>No of items: {totalItems}</Text>
             </View>
 
-            <Button
-              onPress={() => handleSubmit()}
-              title="Looks Good? Place Order!"
-              color={COLORS.success}
-              disabled={!isValid}
-            />
+            {loading ? (
+              <MiniLoader />
+            ) : (
+              <Button
+                onPress={() => handleSubmit()}
+                title="Looks Good? Place Order!"
+                color={COLORS.success}
+                disabled={!isValid}
+              />
+            )}
           </View>
         </ScrollView>
       )}
