@@ -16,6 +16,7 @@
     "expo": "~54.0.22",
     "expo-font": "^14.0.9",
     "expo-status-bar": "~3.0.8",
+    "formik": "^2.4.9",
     "prop-types": "^15.8.1",
     "react": "19.1.0",
     "react-native": "0.81.5",
@@ -25,7 +26,8 @@
     "react-native-safe-area-context": "~5.6.0",
     "react-native-screens": "~4.16.0",
     "react-native-swipe-list-view": "^3.2.9",
-    "react-redux": "^9.2.0"
+    "react-redux": "^9.2.0",
+    "yup": "^1.7.1"
   },
   "devDependencies": {
     "@types/react": "~19.1.0",
