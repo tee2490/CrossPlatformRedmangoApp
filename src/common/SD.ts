@@ -2,7 +2,7 @@ export const baseUrl = "http://10.103.0.17/cs67/api/ttee"
 export const baseUrlAPI = baseUrl + "/api/";
 import { Platform } from "react-native";
 
-export const userTest = 'daa13235-883e-4de7-bf1a-2ec23dd4f59b';
+//export const userTest = 'daa13235-883e-4de7-bf1a-2ec23dd4f59b';
 export const IOS = Platform.OS == "ios"
 
 export enum SD_Roles {

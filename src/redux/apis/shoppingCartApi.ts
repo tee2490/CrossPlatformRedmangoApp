@@ -10,7 +10,7 @@ const shoppingCartApi = createApi({
   endpoints: (builder) => ({
     getShoppingCart: builder.query({
       query: (userId) => ({
-        url: `shoppingcart`,
+        url: "shoppingcart",
         params: {
           userId: userId,
         },

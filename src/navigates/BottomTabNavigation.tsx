@@ -8,7 +8,6 @@ import { NavigationContainer } from "@react-navigation/native";
 import { SIZES } from "../common";
 import { useDispatch, useSelector } from "react-redux";
 import { useGetShoppingCartQuery } from "../redux/apis/shoppingCartApi";
-import { userTest } from "../common/SD";
 import { setShoppingCart } from "../redux/shoppingCartSlice";
 import { cartItemModel, userModel } from "../interfaces";
 import { RootState } from "../redux/store";
@@ -20,11 +19,14 @@ export default function BottomTabNavigation() {
   const userData: userModel = useSelector(
     (state: RootState) => state.userAuthStore
   );
+  const { data, isLoading } = useGetShoppingCartQuery(userData.id);
+
   const shoppingCartFromStore: cartItemModel[] = useSelector(
     (state: RootState) => state.shoppingCartStore.cartItems ?? []
   );
+  
   const dispatch = useDispatch();
-  const { data, isLoading } = useGetShoppingCartQuery(userTest);
+  
 
   useEffect(() => {
     if (!isLoading) {
