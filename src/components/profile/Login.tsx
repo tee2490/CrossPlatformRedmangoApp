@@ -15,6 +15,7 @@ import { COLORS, LoginSchema } from "../../common";
 import styles from "./Login.style";
 import { BackBtn, FormButton, FormInput } from "../../ui";
 import { loginDto } from "../../interfaces/dto";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Login() {
   const [loading, setLoading] = useState(false);
@@ -42,7 +43,8 @@ export default function Login() {
   };
 
   return (
-    <ScrollView>
+  <SafeAreaView style={{flex:1}}>
+      <ScrollView>
       <View style={{ marginHorizontal: 20 }}>
         <BackBtn onPress={() => navigate("ProfileScreen")} />
         <Image source={require("../../Images/bk.png")} style={styles.cover} />
@@ -148,5 +150,6 @@ export default function Login() {
         </Formik>
       </View>
     </ScrollView>
+  </SafeAreaView>
   );
 }
