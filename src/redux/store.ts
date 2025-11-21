@@ -3,16 +3,10 @@ import { menuItemReducer } from "./menuItemSlice";
 import { authApi, menuItemApi, shoppingCartApi } from "./apis";
 import { shoppingCartReducer } from "./shoppingCartSlice";
 import { userAuthReducer } from "./userAuthSlice";
+import { rootReducer } from "./rootReducer";
 
 const store = configureStore({
-  reducer: {
-    menuItemStore: menuItemReducer,
-    shoppingCartStore: shoppingCartReducer,
-    userAuthStore: userAuthReducer,
-    [menuItemApi.reducerPath]: menuItemApi.reducer,
-    [shoppingCartApi.reducerPath]: shoppingCartApi.reducer,
-    [authApi.reducerPath]: authApi.reducer,
-  },
+  reducer: rootReducer,
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware()
       .concat(menuItemApi.middleware)

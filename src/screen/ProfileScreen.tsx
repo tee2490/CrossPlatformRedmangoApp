@@ -36,6 +36,7 @@ export default function ProfileScreen() {
   const userLogout = async () => {
     await AsyncStorage.removeItem("token");
     dispatch(setLoggedInUser({ ...emptyUserState }));
+    dispatch({ type: "LOGOUT" })
   };
 
   const logout = () => {

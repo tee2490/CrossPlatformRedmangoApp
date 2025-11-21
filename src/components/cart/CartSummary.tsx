@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useCallback, useEffect } from "react";
 import { Text, View, TouchableOpacity } from "react-native";
 import { SwipeListView } from "react-native-swipe-list-view";
 import { Ionicons } from "@expo/vector-icons";
@@ -6,7 +6,10 @@ import styles from "./CartSummary.style";
 import { useDispatch, useSelector } from "react-redux";
 import { cartItemModel, userModel } from "../../interfaces";
 import { RootState } from "../../redux/store";
-import { useUpdateShoppingCartMutation } from "../../redux/apis/shoppingCartApi";
+import {
+  useGetShoppingCartQuery,
+  useUpdateShoppingCartMutation,
+} from "../../redux/apis/shoppingCartApi";
 import { removeFromCart, updateQuantity } from "../../redux/shoppingCartSlice";
 
 const CartSummary: React.FC = () => {
@@ -19,6 +22,14 @@ const CartSummary: React.FC = () => {
     (state: RootState) => state.shoppingCartStore.cartItems ?? []
   );
 
+  const { refetch } = useGetShoppingCartQuery(userData.id);
+
+  useEffect(
+    useCallback(() => {
+      refetch();
+    }, [refetch])
+  );
+
   if (shoppingCartFromStore.length == 0) {
     return <Text>Shopping Cart Empty</Text>;
   }
@@ -29,7 +40,7 @@ const CartSummary: React.FC = () => {
         <Text style={styles.itemName}>{item.menuItem?.name}</Text>
         <Text style={styles.itemPrice}>${item.menuItem?.price.toFixed(2)}</Text>
         <View style={styles.quantityContainer}>
-        <TouchableOpacity onPress={() => handleQuantity(-1, item)}>
+          <TouchableOpacity onPress={() => handleQuantity(-1, item)}>
             <Ionicons name="remove-circle-outline" size={24} color="gray" />
           </TouchableOpacity>
           <Text style={styles.quantityText}>{item?.quantity}</Text>
@@ -44,9 +55,12 @@ const CartSummary: React.FC = () => {
     </View>
   );
 
-  const renderHiddenItem = ({item}: { item: cartItemModel }) => (
+  const renderHiddenItem = ({ item }: { item: cartItemModel }) => (
     <View style={styles.rowBack}>
-      <TouchableOpacity style={styles.backRightBtn} onPress={() => handleQuantity(0, item)}>
+      <TouchableOpacity
+        style={styles.backRightBtn}
+        onPress={() => handleQuantity(0, item)}
+      >
         <Ionicons
           name="trash-outline"
           size={24}
