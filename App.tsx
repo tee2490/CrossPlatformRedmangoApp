@@ -5,6 +5,7 @@ import { Text } from 'react-native';
 import { useFonts } from 'expo-font';
 import { Provider } from 'react-redux';
 import store from './src/redux/store';
+import FlashMessage from 'react-native-flash-message';
 
 export default function App() {
   const [fontsLoaded, fontError] = useFonts({
@@ -27,6 +28,7 @@ export default function App() {
     <SafeAreaView style={{flex:1}}>
       <Provider store={store}>
       <MainNavigators />
+      <FlashMessage position="bottom" />
       <StatusBar style="dark" />
     </Provider>
     </SafeAreaView>
