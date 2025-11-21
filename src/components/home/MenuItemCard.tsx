@@ -1,24 +1,33 @@
-import { Text, TouchableOpacity, View,Image } from 'react-native'
-import React, { useState } from 'react'
-import { menuItemModel } from '../../interfaces';
-import styles from './MenuItemCard.style';
-import { baseUrl, userTest } from '../../common/SD';
+import { Text, TouchableOpacity, View, Image } from "react-native";
+import React, { useState } from "react";
+import { menuItemModel, userModel } from "../../interfaces";
+import styles from "./MenuItemCard.style";
+import { baseUrl, userTest } from "../../common/SD";
 import { Ionicons } from "@expo/vector-icons";
-import { COLORS, MiniLoader } from '../../common';
-import { NavigationProp, useNavigation } from '@react-navigation/native';
-import { RootStackParamList } from '../../navigates';
-import { useUpdateShoppingCartMutation } from '../../redux/apis/shoppingCartApi';
+import { COLORS, MiniLoader } from "../../common";
+import { NavigationProp, useNavigation } from "@react-navigation/native";
+import { RootStackParamList } from "../../navigates";
+import { useUpdateShoppingCartMutation } from "../../redux/apis/shoppingCartApi";
+import { useSelector } from "react-redux";
+import { RootState } from "../../redux/store";
 
 interface Props {
   menuItem: menuItemModel;
 }
 
 export default function MenuItemCard(item: Props) {
+  const userData: userModel = useSelector(
+    (state: RootState) => state.userAuthStore
+  );
   const { navigate } = useNavigation<NavigationProp<RootStackParamList>>();
   const [isAddingToCart, setIsAddingToCart] = useState<boolean>(false);
   const [updateShoppingCart] = useUpdateShoppingCartMutation();
-  
+
   const handleAddToCart = async (menuItemId: number) => {
+    if (!userData.id) {
+      navigate("Login");
+    }
+
     setIsAddingToCart(true);
     const response = await updateShoppingCart({
       menuItemId: menuItemId,
@@ -30,9 +39,11 @@ export default function MenuItemCard(item: Props) {
       setIsAddingToCart(false);
     }, 1000);
   };
-  
+
   return (
-    <TouchableOpacity onPress={() => navigate('MenuItemDetailScreen',{id : item.menuItem.id})}>
+    <TouchableOpacity
+      onPress={() => navigate("MenuItemDetailScreen", { id: item.menuItem.id })}
+    >
       <View style={styles.container}>
         <View style={styles.imageContainer}>
           <Image
@@ -65,7 +76,10 @@ export default function MenuItemCard(item: Props) {
             <MiniLoader />
           </TouchableOpacity>
         ) : (
-          <TouchableOpacity style={styles.addBtn} onPress={()=>handleAddToCart(item.menuItem.id)}>
+          <TouchableOpacity
+            style={styles.addBtn}
+            onPress={() => handleAddToCart(item.menuItem.id)}
+          >
             <Ionicons name="add-circle" size={35} color={COLORS.primary} />
           </TouchableOpacity>
         )}
@@ -73,4 +87,3 @@ export default function MenuItemCard(item: Props) {
     </TouchableOpacity>
   );
 }
-
