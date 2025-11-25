@@ -5,6 +5,7 @@ import { RootStackParamList } from "../navigates/typeRootStack";
 import { StripeProvider } from "@stripe/stripe-react-native";
 import { PaymentForm } from "../components/payment";
 import { OrderSummary } from "../components/order";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 type Props = NativeStackScreenProps<RootStackParamList, "PaymentScreen">;
 
@@ -23,15 +24,17 @@ export default function PaymentScreen({ route }: Props) {
   }, []);
 
   return (
+    <SafeAreaView style={{flex:1}}>
     <StripeProvider publishableKey={publishableKey}>
       <View style={{ flex: 1 }}>
         <View style={{ flex: 0.8 }}>
-          <OrderSummary />
+        <OrderSummary data={state.apiResult} userInput={state.userInput} />
         </View>
         <View style={{ flex: 0.2 }}>
           <PaymentForm />
         </View>
       </View>
     </StripeProvider>
+    </SafeAreaView>
   );
 }

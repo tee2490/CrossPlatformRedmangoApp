@@ -5,7 +5,8 @@ import { FormButton } from "../../ui";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 //ให้นำของเดิมมาจาก Stripe Dashboard ใช้สำหรับทดสอบเท่านั้น
-const testClientSecret = "pi_3PxO5xLEJFIvBBF20kVW3KVi_secret_X4HLMb4ctmg68EGhD1wQEdIuw"
+const testClientSecret =
+  "pi_3PxO5xLEJFIvBBF20kVW3KVi_secret_X4HLMb4ctmg68EGhD1wQEdIuw";
 
 export default function CheckoutScreen() {
   const { initPaymentSheet, presentPaymentSheet } = useStripe();
@@ -43,7 +44,7 @@ export default function CheckoutScreen() {
   }, []);
 
   return (
-<SafeAreaView style={{flex:1}}>
+    <SafeAreaView style={{ flex: 1 }}>
       <FormButton
         title="Checkout"
         isValid={true}
