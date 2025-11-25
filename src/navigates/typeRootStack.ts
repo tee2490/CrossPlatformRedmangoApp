@@ -7,4 +7,5 @@ export type RootStackParamList = {
   ProfileScreen: undefined;
   Login: undefined;
   Register: undefined;
+  PaymentScreen: {state: any}
 };

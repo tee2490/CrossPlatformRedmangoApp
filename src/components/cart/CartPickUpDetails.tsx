@@ -9,19 +9,38 @@ import { cartPickUpDto } from "../../interfaces/dto";
 import { useSelector } from "react-redux";
 import { RootState } from "../../redux/store";
 import { cartItemModel } from "../../interfaces";
+import { useInitiatePaymentMutation } from "../../redux/apis/paymentApi";
+import { NavigationProp, useNavigation } from "@react-navigation/native";
+import { RootStackParamList } from "../../navigates/typeRootStack";
 
 export default function CartPickUpDetails() {
+  const [initiatePayment] = useInitiatePaymentMutation();
+  const { navigate } = useNavigation<NavigationProp<RootStackParamList>>();
+
   const userData = useSelector((state: RootState) => state.userAuthStore);
   const [loading, setLoading] = useState(false);
   const initialData: cartPickUpDto = {
     name: userData.fullName!,
     email: userData.email,
-    phoneNumber: "12345",
+    phoneNumber: "12345678",
   };
 
   const shoppingCartFromStore: cartItemModel[] = useSelector(
     (state: RootState) => state.shoppingCartStore.cartItems ?? []
   );
+
+  const onSubmit = async (userInput: cartPickUpDto) => {
+    setLoading(true);
+
+    // const { data }: apiResponse = await initiatePayment(userData.id);
+    // const orderSummary = { grandTotal, totalItems };
+
+    navigate("PaymentScreen", {
+      state: { apiResult: "Test data?.result", userInput },
+    });
+
+    setLoading(false);
+  };
 
   let grandTotal = 0;
   let totalItems = 0;
@@ -36,7 +55,7 @@ export default function CartPickUpDetails() {
     <Formik
       initialValues={initialData}
       validationSchema={PickupDetailsSchema}
-      onSubmit={(values) => console.log(values)}
+      onSubmit={(values) => onSubmit(values)}
     >
       {({
         handleChange,
