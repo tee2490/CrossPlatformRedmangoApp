@@ -2,7 +2,7 @@ import { configureStore, combineReducers } from "@reduxjs/toolkit";
 import { menuItemReducer } from "./menuItemSlice";
 import { shoppingCartReducer } from "./shoppingCartSlice";
 import { userAuthReducer } from "./userAuthSlice";
-import { authApi, menuItemApi, shoppingCartApi } from "./apis";
+import { authApi, menuItemApi, paymentApi, shoppingCartApi } from "./apis";
 
 const appReducer = combineReducers({
   menuItemStore: menuItemReducer,
@@ -12,6 +12,7 @@ const appReducer = combineReducers({
   [menuItemApi.reducerPath]: menuItemApi.reducer,
   [shoppingCartApi.reducerPath]: shoppingCartApi.reducer,
   [authApi.reducerPath]: authApi.reducer,
+  [paymentApi.reducerPath]: paymentApi.reducer,
 });
 
 // rootReducer จะรีเซ็ต state เมื่อได้รับ action LOGOUT
