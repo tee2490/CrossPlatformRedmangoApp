@@ -112,7 +112,7 @@ export default function CartPickUpDetails() {
               <FormButton1
                 onPress={() => handleSubmit()}
                 isValid={true}
-                title="ADD TO CART"
+                title="CHECK OUT"
                 color={COLORS.success}
               />
             )}
