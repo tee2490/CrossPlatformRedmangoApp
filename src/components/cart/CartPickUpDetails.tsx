@@ -8,7 +8,7 @@ import { COLORS, MiniLoader, PickupDetailsSchema } from "../../common";
 import { cartPickUpDto } from "../../interfaces/dto";
 import { useSelector } from "react-redux";
 import { RootState } from "../../redux/store";
-import { cartItemModel } from "../../interfaces";
+import { apiResponse, cartItemModel } from "../../interfaces";
 import { useInitiatePaymentMutation } from "../../redux/apis/paymentApi";
 import { NavigationProp, useNavigation } from "@react-navigation/native";
 import { RootStackParamList } from "../../navigates/typeRootStack";
@@ -34,9 +34,10 @@ export default function CartPickUpDetails() {
 
     // const { data }: apiResponse = await initiatePayment(userData.id);
     // const orderSummary = { grandTotal, totalItems };
+     const { data }: apiResponse = await initiatePayment(userData.id);
 
     navigate("PaymentScreen", {
-      state: { apiResult: "Test data?.result", userInput },
+      state: { apiResult: data?.result, userInput },
     });
 
     setLoading(false);
