@@ -20,11 +20,10 @@ export default function BottomTabNavigation() {
     (state: RootState) => state.userAuthStore
   );
   const { data, isLoading } = useGetShoppingCartQuery(userData.id);
-
+  
   const shoppingCartFromStore: cartItemModel[] = useSelector(
     (state: RootState) => state.shoppingCartStore.cartItems ?? []
   );
-  
   const dispatch = useDispatch();
   
 

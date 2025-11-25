@@ -3,7 +3,7 @@ import { View, Text, Button } from "react-native";
 import { Formik } from "formik";
 import { ScrollView } from "react-native-gesture-handler";
 import styles from "./CartPickUpDetails.style";
-import { FormInput } from "../../ui";
+import { FormButton1, FormInput } from "../../ui";
 import { COLORS, MiniLoader, PickupDetailsSchema } from "../../common";
 import { cartPickUpDto } from "../../interfaces/dto";
 import { useSelector } from "react-redux";
@@ -11,11 +11,12 @@ import { RootState } from "../../redux/store";
 import { cartItemModel } from "../../interfaces";
 
 export default function CartPickUpDetails() {
+  const userData = useSelector((state: RootState) => state.userAuthStore);
   const [loading, setLoading] = useState(false);
   const initialData: cartPickUpDto = {
-    name: "Test name",
-    email: "Test@email.com",
-    phoneNumber: "1234567",
+    name: userData.fullName!,
+    email: userData.email,
+    phoneNumber: "12345",
   };
 
   const shoppingCartFromStore: cartItemModel[] = useSelector(
@@ -24,7 +25,7 @@ export default function CartPickUpDetails() {
 
   let grandTotal = 0;
   let totalItems = 0;
-  
+
   shoppingCartFromStore?.map((cartItem: cartItemModel) => {
     totalItems += cartItem.quantity ?? 0;
     grandTotal += (cartItem.menuItem?.price ?? 0) * (cartItem.quantity ?? 0);
@@ -88,11 +89,11 @@ export default function CartPickUpDetails() {
             {loading ? (
               <MiniLoader />
             ) : (
-              <Button
+              <FormButton1
                 onPress={() => handleSubmit()}
-                title="Looks Good? Place Order!"
+                isValid={true}
+                title="ADD TO CART"
                 color={COLORS.success}
-                disabled={!isValid}
               />
             )}
           </View>
