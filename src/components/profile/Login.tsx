@@ -77,8 +77,8 @@ export default function Login() {
   };
 
   const initialData: loginDto = {
-    username: "admin",
-    password: "123",
+    username: "Admin@email.com",
+    password: "Admin@123",
   };
 
   return (
