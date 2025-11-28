@@ -38,6 +38,13 @@ const styles = StyleSheet.create({
     color: COLORS.primary2,
     padding: 10,
   },
+    inputIOS: {
+    color: COLORS.primary,
+    minHeight:30,
+    paddingHorizontal:10,
+    paddingVertical:10,
+    zIndex:100
+  },
   inputAndroid: {
     color: COLORS.primary,
     marginHorizontal: -10,
