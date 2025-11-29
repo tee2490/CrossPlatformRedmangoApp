@@ -1,4 +1,4 @@
-import { Alert, FlatList, View } from "react-native";
+import { FlatList, View } from "react-native";
 import React, { useEffect, useRef, useState } from "react";
 import { menuItemModel } from "../../interfaces";
 import MenuItemCard from "./MenuItemCard";
@@ -11,12 +11,16 @@ import { useDispatch, useSelector } from "react-redux";
 import { useGetMenuItemsQuery } from "../../redux/apis/menuItemApi";
 import { setMenuItem } from "../../redux/menuItemSlice";
 import { RootState } from "../../redux/store";
+import { MenuCategoryList } from "../menu";
 
 export default function MenuItemList() {
+  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [categoryList, setCategoryList] = useState([""]);
   const [menuItems, setMenuItems] = useState<menuItemModel[]>([]);
   const flatListRef = useRef<FlatList>(null);
   const dispatch = useDispatch();
   const { data, isLoading, isError, error } = useGetMenuItemsQuery(null);
+  const [message, setMessage] = useState(null);
   const searchValue = useSelector(
     (state: RootState) => state.menuItemStore.search
   );
@@ -24,13 +28,19 @@ export default function MenuItemList() {
   //เมื่อเลือกประเภท หรือ คำค้น ให้ทำการกรองข้อมูลใหม่
   useEffect(() => {
     if (data && data.result) {
-      const tempMenuArray = handleFilters(searchValue);
+      const tempMenuArray = handleFilters(searchValue, selectedCategory);
       setMenuItems(tempMenuArray);
     }
-  }, [searchValue]);
+  }, [searchValue, selectedCategory]);
 
-  const handleFilters = (search: string) => {
-    let tempArray = [...data.result];
+  const handleFilters = (search: string, category: string) => {
+    let tempArray =
+      category === "All"
+        ? [...data.result]
+        : data.result.filter(
+            (item: menuItemModel) =>
+              item.category.toUpperCase() === category.toUpperCase()
+          );
 
     //search functionality
     if (search) {
@@ -48,12 +58,7 @@ export default function MenuItemList() {
       //ตรวจสอบกรณีเชื่อมต่อกับ backend ผิดพลาด
       const errToString = JSON.stringify(error);
       const errToObject = JSON.parse(errToString);
-      Alert.alert("Warning!!", errToObject.error, [
-        {
-          text: "Close",
-          onPress: () => {},
-        },
-      ]);
+      setMessage(errToObject.error);
       return;
     }
 
@@ -61,6 +66,15 @@ export default function MenuItemList() {
     if (data && data.result) {
       dispatch(setMenuItem(data.result));
       setMenuItems(data.result);
+
+      //อ่านเฉพาะประเภทสินค้ามาเก็บไว้
+      const tempCategoryList = ["All"];
+      data.result.forEach((item: menuItemModel) => {
+        if (tempCategoryList.indexOf(item.category) === -1) {
+          tempCategoryList.push(item.category);
+        }
+      });
+      setCategoryList(tempCategoryList);
     }
   }, [data]);
 
@@ -100,29 +114,37 @@ export default function MenuItemList() {
   };
 
   return (
-    <View style={styles.container}>
-      <FlatList
-        ref={flatListRef}
-        data={menuItems}
-        numColumns={2}
-        keyExtractor={(item) => item.id.toString()}
-        renderItem={({ item }) => <MenuItemCard menuItem={item} />}
-        contentContainerStyle={styles.container}
-        ItemSeparatorComponent={() => <View style={styles.separator} />}
-      />
-      <FloatingAction
-        distanceToEdge={{ vertical: 20, horizontal: 20 }}
-        actions={actions}
-        onPressItem={(name) => {
-          if (name === "bt_go_to_top") {
-            scrollToTop();
-          }
+    <>
+      <View style={styles.categoryContainer}>
+        <MenuCategoryList
+          categoryList={categoryList}
+          setSelectedCategory={setSelectedCategory}
+        />
+      </View>
+      <View style={styles.container}>
+        <FlatList
+          ref={flatListRef}
+          data={menuItems}
+          numColumns={2}
+          keyExtractor={(item) => item.id.toString()}
+          renderItem={({ item }) => <MenuItemCard menuItem={item} />}
+          contentContainerStyle={styles.container}
+          ItemSeparatorComponent={() => <View style={styles.separator} />}
+        />
+        <FloatingAction
+          distanceToEdge={{ vertical: 80, horizontal: 20 }}
+          actions={actions}
+          onPressItem={(name) => {
+            if (name === "bt_go_to_top") {
+              scrollToTop();
+            }
 
-          if (name === "bt_scroll") {
-            scrollToBottom();
-          }
-        }}
-      />
-    </View>
+            if (name === "bt_scroll") {
+              scrollToBottom();
+            }
+          }}
+        />
+      </View>
+    </>
   );
 }
