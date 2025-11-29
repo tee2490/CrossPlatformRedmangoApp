@@ -10,8 +10,8 @@ import { OrderCard } from "../../components/order";
 import { SD_Status } from "../../common/SD";
 import RNPickerSelect from "react-native-picker-select";
 import { orderHeaderModel } from "../../interfaces";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { MenuPagination } from "../../components/menu";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 const filterOptions = [
   { label: "All", value: "All" },
@@ -24,8 +24,8 @@ const filterOptions = [
 export default function AllOrderScreen() {
   const [totalRecords, setTotalRecords] = useState(0);
   const [pageOptions, setPageOptions] = useState({
-    pageNumber: 1,
-    pageSize: 5,
+    page: 1,
+    numberOfItemsPerPage: 5,
   });
   const { navigate } = useNavigation<NavigationProp<RootStackParamList>>();
   const [filters, setFilters] = useState({ searchString: "", status: "" });
@@ -41,6 +41,8 @@ export default function AllOrderScreen() {
     ...(apiFilters && {
       searchString: apiFilters.searchString,
       status: apiFilters.status,
+      pageNumber: pageOptions.page,
+      pageSize: pageOptions.numberOfItemsPerPage,
     }),
   });
   //end region สำหรับส่งไปยัง backend
@@ -107,6 +109,11 @@ export default function AllOrderScreen() {
     </View>
   );
 
+  const onSetPagination = (page: number, numberOfItemsPerPage: number) => {
+    //เมื่อสเตทเปลี่ยนจะไปเรียก useGetAllOrdersQuery() ออโต้
+    setPageOptions({ page, numberOfItemsPerPage });
+  };
+
   return (
     <SafeAreaView>
       <View style={styles.container}>
@@ -123,8 +130,13 @@ export default function AllOrderScreen() {
 
         {!isLoading && (
           <FlatList
-            ListHeaderComponent={MenuPagination}
-            contentContainerStyle={{ paddingBottom: 60 }}
+            ListHeaderComponent={
+              <MenuPagination
+                TotalRecords={totalRecords}
+                onSetPagination={onSetPagination}
+              />
+            }
+            contentContainerStyle={{ paddingBottom: 120 }}
             data={orderData}
             keyExtractor={(_, index) => index.toString()}
             renderItem={({ item }) => (
