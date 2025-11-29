@@ -1,7 +1,7 @@
 import { View, StyleSheet } from "react-native";
 import React from "react";
 import { MenuItemList } from "../components/home";
-import { MenuSearchBar } from "../components/menu";
+import { MenuSearchBar, MenuSort } from "../components/menu";
 import { COLORS, SIZES } from "../common";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -10,6 +10,7 @@ export default function HomeScreen() {
     <SafeAreaView>
       <View style={styles.searchContainer}>
         <MenuSearchBar />
+        <MenuSort/>
       </View>
       <MenuItemList />
     </SafeAreaView>
