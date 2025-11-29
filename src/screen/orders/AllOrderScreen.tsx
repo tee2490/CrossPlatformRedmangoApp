@@ -11,6 +11,7 @@ import { SD_Status } from "../../common/SD";
 import RNPickerSelect from "react-native-picker-select";
 import { orderHeaderModel } from "../../interfaces";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { MenuPagination } from "../../components/menu";
 
 const filterOptions = [
   { label: "All", value: "All" },
@@ -21,7 +22,7 @@ const filterOptions = [
 ];
 
 export default function AllOrderScreen() {
-    const [totalRecords, setTotalRecords] = useState(0);
+  const [totalRecords, setTotalRecords] = useState(0);
   const [pageOptions, setPageOptions] = useState({
     pageNumber: 1,
     pageSize: 5,
@@ -60,7 +61,7 @@ export default function AllOrderScreen() {
 
   useEffect(() => {
     if (data) {
-           setOrderData(data.apiResponse.result);
+      setOrderData(data.apiResponse.result);
       const { TotalRecords } = JSON.parse(data.totalRecords);
       setTotalRecords(TotalRecords);
     }
@@ -122,6 +123,7 @@ export default function AllOrderScreen() {
 
         {!isLoading && (
           <FlatList
+            ListHeaderComponent={MenuPagination}
             contentContainerStyle={{ paddingBottom: 60 }}
             data={orderData}
             keyExtractor={(_, index) => index.toString()}
