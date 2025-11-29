@@ -1,14 +1,31 @@
-import { StyleSheet, Text, View } from 'react-native'
-import React from 'react'
-import { MenuItemList } from '../components/home'
-import { SafeAreaView } from 'react-native-safe-area-context'
+import { View, StyleSheet } from "react-native";
+import React from "react";
+import { MenuItemList } from "../components/home";
+import { MenuSearchBar } from "../components/menu";
+import { COLORS, SIZES } from "../common";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function HomeScreen() {
- return (
-    <SafeAreaView style={{flex:1}}>
+  return (
+    <SafeAreaView>
+      <View style={styles.searchContainer}>
+        <MenuSearchBar />
+      </View>
       <MenuItemList />
-   </SafeAreaView>
-  )
+    </SafeAreaView>
+  );
 }
 
-const styles = StyleSheet.create({})
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    paddingLeft: SIZES.small / 2,
+    backgroundColor: COLORS.white,
+  },
+  searchContainer: {
+    margin: SIZES.xSmall,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+});
