@@ -1,11 +1,14 @@
 import { View, StyleSheet, TextInput } from "react-native";
-import EvilIcons from '@expo/vector-icons/EvilIcons';
+import EvilIcons from "@expo/vector-icons/EvilIcons";
 import { debounce } from "lodash";
 import { useCallback, useEffect, useState } from "react";
 import { COLORS } from "../../common";
+import { useDispatch } from "react-redux";
+import { setSearchItem } from "../../redux/menuItemSlice";
 
 export default function MenuSearchBar() {
   const [debouncedValue, setDebouncedValue] = useState<string>("");
+  const dispatch = useDispatch();
 
   // Create a debounced function
   const debouncedSearch = useCallback(
@@ -21,7 +24,7 @@ export default function MenuSearchBar() {
   };
 
   useEffect(() => {
-    console.log(debouncedValue);
+    dispatch(setSearchItem(debouncedValue));
   }, [debouncedValue]);
 
   return (
@@ -44,7 +47,7 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     borderColor: COLORS.primary2,
     padding: 10,
-    alignItems: "center"
+    alignItems: "center",
   },
   textInput: {
     paddingLeft: 10,
